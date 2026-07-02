@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WeatherNow | Real-Time Temperature</title>
+
+
+    <!-- CSS -->
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to right, #6dd5ed, #2193b0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            background: #2193b0;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #176f86;
+        }
+
+        .result {
+            margin-top: 15px;
+            display: none;
+        }
+        .logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.logo-main {
+    color: #2193b0;
+}
+
+.logo-accent {
+    color: #f39c12;
+}
+
+.tagline {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+   <h1 class="logo">
+    <span class="logo-main">Weather</span><span class="logo-accent">Now</span>
+</h1>
+<p class="tagline">Real-time temperature at your fingertips</p>
+
+    <input type="text" id="location" placeholder="Enter location">
+    <button onclick="getWeather()">Get Temperature</button>
+
+    <div class="result" id="result">
+        <h2 id="city"></h2>
+        <p id="temp"></p>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    const apiKey = "e3740ce8a502469a95b124649261002";
+
+    function getWeather() {
+        const location = document.getElementById("location").value;
+
+        if (location === "") {
+            alert("Please enter a location");
+            return;
+        }
+
+        const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("result").style.display = "block";
+                document.getElementById("city").innerText =
+                    data.location.name + ", " + data.location.country;
+                document.getElementById("temp").innerText =
+                    "Temperature: " + data.current.temp_c + " °C";
+            })
+            .catch(() => {
+                alert("Invalid location!");
+            });
+    }
+</script>
+
+</body>
+</html>
